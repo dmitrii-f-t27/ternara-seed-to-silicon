@@ -1,8 +1,25 @@
 # Ternara Seed-to-Silicon
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24703363.svg)](https://doi.org/10.5281/zenodo.24703363)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+
 **Self-fitting balanced ternary (`{-1, 0, +1}`) AI that grows into any FPGA, adapts to newly attached hardware modules on-chip in milliseconds, and shares `< 400 B` `pack5` knowledge deltas across a proof-gated `Ternara Mesh`.**
 
 Built on the **Q27 v2** (`версия 2`) ternary hardware language and open-source FPGA toolchain (`0% Vivado`, `0 DSP`, `0 external DRAM`).
+
+- **Published Archival Evidence (`v1.1.0`, CC BY 4.0, 11 platform-neutral sanitized receipts):** [`https://doi.org/10.5281/zenodo.24703363`](https://doi.org/10.5281/zenodo.24703363)
+- **Live Cloud Coordinator & Network Telemetry:** [`https://www.ternara.net/network/`](https://www.ternara.net/network/)
+
+### `v1.1.0` Verified Multi-Board Live Cloud Mesh & Cross-Family Open-Flow Portability
+- **Independent Remote Physical FPGA Unit C (`guard`, SRAM-only, WAN USB-over-IP):** synced live with `https://www.ternara.net/api/mesh` (`241 B` `pack5` delta `HTTP 200`, `430 B` collective hot-loaded on-chip in `120 ns` with `0` resynthesis) → **`35.00% → 93.75%` (`+58.75 pp`)**, **`0/160` bit-exact mismatches**, **`3` ticks (`120 ns` @ 25 MHz)**, **`0` HW errors**. See [`evidence/fpga_remote_unit_c_live_cloud_mesh_receipt.json`](evidence/fpga_remote_unit_c_live_cloud_mesh_receipt.json).
+- **Simultaneous Live Two-Board Cloud Mesh Round (Local Unit B + Remote Unit C, `guard`, SRAM-only, `2026-12-01T01:47:08Z`):**
+  - Before Mesh (anchor head): **`35.00%`** on both boards, **`0/160` cross-board discrepancy** (unit B vs. unit C vs. integer oracle).
+  - Live Proof Gate round (`https://www.ternara.net/api/mesh`, round `13 → 15`): honest `238 B` (unit B) and `241 B` (unit C) deltas **`HTTP 200 ACCEPTED`**; adversarial `244 B` poison probe **`HTTP 422 REJECTED`** (`node_proof_acc 0.325 < 0.65`).
+  - After Mesh (`430 B` collective `9821c36962f4…`, hot-loaded in `120 ns` on-chip): **`95.63%` (`+60.63 pp`)** on **both** physical boards simultaneously with **`0/160` cross-board mismatches**, **`0/160` oracle mismatches**, **`3` ticks (`120 ns` @ 25 MHz)**, and **`0` HW errors**. See [`evidence/fpga_two_board_live_cloud_mesh_receipt.json`](evidence/fpga_two_board_live_cloud_mesh_receipt.json).
+- **Cross-Family Open-Flow Portability (Second 85k-LUT Commercial FPGA Family, Open-Flow P&R + 8N1 UART RTL — no physical family-B board attached on bench yet):**
+  - Exact byte-for-byte `q27rtl2` `seed_core.sv` synthesized (`Yosys 0.68 -nodsp`), placed & routed, packed into compressed bitstreams, and verified bit-exact over 8N1 UART in `iverilog/vvp`:
+  - `guard`: `4,620 / 83,640` comb cells (`5.52%`), `630` FF, **`0/156` DSP**, **`0/208` EBR**, **`0 B` DRAM**, **`56.92 MHz` PASS @ 25 MHz**, `338,595 B` `.bit` (`037ee3867564…`), UART RTL `93.3% → 96.7%` (`0/60` diff, `3` ticks / `120 ns`). See [`evidence/fpga_family_b_guard_open_flow_receipt.json`](evidence/fpga_family_b_guard_open_flow_receipt.json).
+  - `reflex`: `4,769 / 83,640` comb cells (`5.70%`), `688` FF, **`0/156` DSP**, **`0/208` EBR**, **`0 B` DRAM**, **`59.08 MHz` PASS @ 25 MHz**, `340,090 B` `.bit` (`9faf78386173…`), UART RTL `36.7% → 98.3%` (`0/60` diff, `3` ticks / `120 ns`). See [`evidence/fpga_family_b_reflex_open_flow_receipt.json`](evidence/fpga_family_b_reflex_open_flow_receipt.json).
 
 > **Hardware Transparency Notice:** Current targets are commercial **binary FPGAs** (Lattice iCE40, Lattice ECP5, Xilinx Artix-7, AMD UltraScale+) emulating balanced ternary logic via `pack5` (`5 trits/byte`, radix-243, `13/13` hardware fault bytes rejected) and multiplier-free sign-select LUT logic (`0 DSP`). This repository does not claim physical 3-voltage-level ternary silicon.
 >

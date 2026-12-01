@@ -6,3 +6,4 @@ dist/
 *.egg-info/
 .venv/
 .DS_Store
+evidence_local_raw/

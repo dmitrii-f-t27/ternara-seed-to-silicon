@@ -1,0 +1,111 @@
+{
+  "timestamp_utc": "2026-11-29T23:59:54Z",
+  "cloud_endpoint": "https://www.ternara.net/api/mesh",
+  "board": "remote off-the-shelf FPGA board (family A, unit C)",
+  "transport": "remote USB-over-IP tunnel (WAN)",
+  "jtag_idcode": "[redacted]",
+  "die_dna": "[redacted]",
+  "serial_port": "[redacted]",
+  "flash_mode": "SRAM_ONLY (flash untouched)",
+  "bitstream": "build/fpga_guard/top.bit",
+  "bitstream_sha256": "1894a64c959455c3deaff2e901b637076cebd614419fcbe8e421530679bdf4b9",
+  "sram_load_time_s": 180.6,
+  "organ": "guard",
+  "node_id": "remote-fpga-node-c",
+  "env_seed": 713,
+  "live_ping_before": {
+    "organ_code": 1,
+    "in_dim": 16,
+    "hidden_dim": 16,
+    "out_dim": 3,
+    "status": 1
+  },
+  "live_ping_after": {
+    "organ_code": 1,
+    "in_dim": 16,
+    "hidden_dim": 16,
+    "out_dim": 3,
+    "status": 113
+  },
+  "cloud_status_before_guard": {
+    "round": 12,
+    "deltas_accepted": 6,
+    "deltas_rejected": 4,
+    "avg_delta_bytes": 239.5,
+    "base_proof_acc": 0.35,
+    "collective_proof_acc": 0.9563,
+    "base_sha256": "49ad5601b5cb0c6d73c683f286cfc1cfd8e35521bf6705709584f65c18dd6ca9",
+    "collective_sha256": "fdbf5065cb315ea6dad0bc7de43360c28dcdd7a85ad1ad868e0daf1d810c32bd",
+    "collective_bytes": 430
+  },
+  "cloud_delta_submit": {
+    "delta_bytes": 241,
+    "http_status": 200,
+    "post_rtt_ms": 245.94,
+    "response": {
+      "accepted": true,
+      "organ_id": "guard",
+      "node_id": "remote-fpga-node-c",
+      "delta_bytes": 241,
+      "node_proof_acc": 0.9062,
+      "round": 13,
+      "deltas_accepted": 7,
+      "deltas_rejected": 4,
+      "base_proof_acc": 0.35,
+      "collective_proof_acc": 0.9375,
+      "collective_sha256": "b85988696c945546d09928b050e44420a50fac861f889402cbec92e5e8d0e9c5"
+    }
+  },
+  "cloud_seed_bytes": 430,
+  "cloud_seed_pull_ms": 209.53,
+  "cloud_collective_sha256": "b85988696c945546d09928b050e44420a50fac861f889402cbec92e5e8d0e9c5",
+  "cloud_status_after_guard": {
+    "round": 13,
+    "deltas_accepted": 7,
+    "deltas_rejected": 4,
+    "avg_delta_bytes": 239.7,
+    "base_proof_acc": 0.35,
+    "collective_proof_acc": 0.9375,
+    "base_sha256": "49ad5601b5cb0c6d73c683f286cfc1cfd8e35521bf6705709584f65c18dd6ca9",
+    "collective_sha256": "b85988696c945546d09928b050e44420a50fac861f889402cbec92e5e8d0e9c5",
+    "collective_bytes": 430
+  },
+  "remote_unit_c_hotload_base_anchor": {
+    "classes_written": 3,
+    "uart_hotload_ms": 1363.65,
+    "hardware_write_ns_25mhz": 120,
+    "learn_errors": 0,
+    "adapted_mask": 7
+  },
+  "remote_unit_c_before_cloud_mesh": {
+    "samples": 160,
+    "silicon_acc": 0.35,
+    "oracle_acc": 0.35,
+    "bit_exact_mismatches": 0,
+    "hardware_latency_ticks": 3,
+    "hardware_latency_ns_25mhz": 120,
+    "uart_total_ms": 78232.38,
+    "uart_avg_ms_per_sample": 488.95,
+    "hardware_errors": 0,
+    "adapted_mask": 7
+  },
+  "remote_unit_c_hotload_from_cloud": {
+    "classes_written": 3,
+    "uart_hotload_ms": 1255.9,
+    "hardware_write_ns_25mhz": 120,
+    "learn_errors": 0,
+    "adapted_mask": 7
+  },
+  "remote_unit_c_after_cloud_mesh": {
+    "samples": 160,
+    "silicon_acc": 0.9375,
+    "oracle_acc": 0.9375,
+    "bit_exact_mismatches": 0,
+    "hardware_latency_ticks": 3,
+    "hardware_latency_ns_25mhz": 120,
+    "uart_total_ms": 84099.98,
+    "uart_avg_ms_per_sample": 525.62,
+    "hardware_errors": 0,
+    "adapted_mask": 7
+  }
+}

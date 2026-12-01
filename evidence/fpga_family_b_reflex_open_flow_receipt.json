@@ -1,0 +1,52 @@
+{
+  "timestamp_utc": "2026-11-30T01:20:19Z",
+  "verification_scope": "open_flow_pnr_bitstream_and_uart_rtl_verified (no physical family-B board attached on bench yet)",
+  "target_family": "second commercial FPGA family (family B, 85k-LUT class)",
+  "toolchain": "q27rtl2 (same seed_core.sv as family A) + Yosys 0.68 (-nodsp) + open-source FPGA place-and-route + compressed bitstream packer",
+  "organ": "reflex",
+  "shared_seed_core_sv_sha256": "f2109e3e0a91f9f86ff0f95134e56804cec07cdd6ff713dcc0a1342aefa87d19",
+  "bitstream": "build/fpga_family_b_reflex/top.bit",
+  "bitstream_bytes": 340090,
+  "bitstream_sha256": "9faf78386173309339a60a4276c18f6fe41f8e425866205b1fdc507f28261149",
+  "build_time_s": {
+    "uart_rtl_sim": 5.14,
+    "yosys": 10.58,
+    "pnr": 11.35,
+    "bitstream_pack": 0.77,
+    "total_pnr_pack": 22.7
+  },
+  "post_route_resources": {
+    "comb_cells_used": 4769,
+    "comb_cells_total": 83640,
+    "comb_cells_pct": 5.7,
+    "yosys_lut4": 3085,
+    "yosys_carry_cells": 602,
+    "ff_used": 688,
+    "ff_total": 83640,
+    "ff_pct": 0.82,
+    "ebr_used": 0,
+    "ebr_total": 208,
+    "dsp_blocks_used": 0,
+    "dsp_blocks_total": 156,
+    "io_used": 8,
+    "io_total": 365,
+    "external_dram_bytes": 0,
+    "post_route_fmax_mhz": 59.08,
+    "target_clock_mhz": 25.0,
+    "timing_status": "PASS"
+  },
+  "uart_rtl_verification": {
+    "module_tested": "bosch_bmi270_imu",
+    "ping_ok": true,
+    "samples": 60,
+    "before_rtl_acc": 0.3667,
+    "before_oracle_acc": 0.3667,
+    "before_mismatches": 0,
+    "after_rtl_acc": 0.9833,
+    "after_oracle_acc": 0.9833,
+    "after_mismatches": 0,
+    "observed_latency_ticks": 3,
+    "observed_latency_ns_25mhz": 120,
+    "hardware_errors": 0
+  }
+}
