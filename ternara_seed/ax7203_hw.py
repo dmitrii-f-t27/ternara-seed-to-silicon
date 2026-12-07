@@ -47,7 +47,7 @@ def pack_trit_u32(vec: np.ndarray) -> int:
 
 
 def emit_ax7203_top_verilog(abi: Dict[str, object], organ_id: str, in_dim: int, hidden_dim: int, out_dim: int) -> str:
-    """Generate clean-room Apache-2.0 AX7203 top Verilog with 115200 UART + live обуч_вкл port."""
+    """Generate Apache-2.0 AX7203 top Verilog with 115200 UART + live обуч_вкл port."""
     if in_dim != 16 or hidden_dim != 16:
         raise ValueError(f"AX7203 top currently expects in_dim=16, hidden_dim=16; got ({in_dim}, {hidden_dim})")
     mod_name = str(abi["module"])
@@ -70,7 +70,7 @@ def emit_ax7203_top_verilog(abi: Dict[str, object], organ_id: str, in_dim: int, 
     lat_w = int(p_lat["width"])
 
     return f"""// Copyright (c) 2026 Dmitrii Fedorov / Ternara (Apache-2.0)
-// Clean-room ALINX AX7203 (XC7A200T) top wrapper for compiled Q27 v2 Seed organ: {organ_id}
+// ALINX AX7203 (XC7A200T) top wrapper for compiled Q27 v2 Seed organ: {organ_id}
 // 200 MHz diff clock -> 25 MHz logic clock, 115200 8N1 UART (PING / INFER / live LEARN).
 `timescale 1ns / 1ps
 `default_nettype none

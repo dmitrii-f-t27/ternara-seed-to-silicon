@@ -1,4 +1,4 @@
-"""Clean-room pack5 codec, SeedCartridge integrity, and 6-board + Hive passport tests."""
+"""Radix-243 pack5 codec, SeedCartridge integrity, and 6-board + Hive passport tests."""
 
 from __future__ import annotations
 

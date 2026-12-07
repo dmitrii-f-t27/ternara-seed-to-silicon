@@ -107,4 +107,4 @@ pytest -v
 
 ## License
 
-Apache License 2.0 — clean-room open-source implementation by **Dmitrii Fedorov / Ternara** (`ternara.net`).
+Apache License 2.0 — open-source implementation by **Dmitrii Fedorov / Ternara** (`ternara.net`).

@@ -1,4 +1,4 @@
-"""Strict clean-room radix-243 pack5 codec (5 trits -> 1 byte, 13 reserved fault bytes).
+"""Strict radix-243 pack5 codec (5 trits -> 1 byte, 13 reserved fault bytes).
 
 Encodes balanced ternary weights {-1, 0, +1} at 5 trits per 8-bit byte (3^5 = 243 < 256).
 Bytes 243..255 are strictly reserved fault codes and ALWAYS raise Pack5FaultError on decode.
